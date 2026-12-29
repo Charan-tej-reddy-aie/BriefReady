@@ -1,6 +1,6 @@
 # BriefReady — Round 2 checkpoint
 
-Started after 10 AM IST on Dec 29, 2026. The local React/Vite + FastAPI/Pydantic MVP runs at http://127.0.0.1:8782 using Start_BriefReady.cmd. The local Git history begins after the official window opened. Public source is https://github.com/Charan-tej-reddy-aie/BriefReady. The browser-only GitHub Pages release passed the same three end-to-end tests locally; live access is verified separately after deployment.
+Started after 10 AM IST on Dec 29, 2026. The local React/Vite + FastAPI/Pydantic MVP runs at http://127.0.0.1:8782 using Start_BriefReady.cmd. The local Git history begins after the official window opened. Public source is https://github.com/Charan-tej-reddy-aie/BriefReady. The browser-only GitHub Pages release is live at https://charan-tej-reddy-aie.github.io/BriefReady/ and passed the same three end-to-end tests locally and in fresh signed-out browser contexts against the live HTTPS site.
 
 ## Completed and validated
 - Paste arbitrary plain-text request; preserve input snapshot; produce explicitly grounded confirmed wording, unclear statements and missing decisions.
@@ -21,4 +21,4 @@ Started after 10 AM IST on Dec 29, 2026. The local React/Vite + FastAPI/Pydantic
 3. Domain-aware question ranking and accessibility: project-specific field templates, keyboard/screen reader improvements, independent labeled adverse examples, plus consented user review; measure precision/recall and practical time savings only if actually tested.
 
 ## Team and submission
-Planned workstreams: NLP/backend; frontend and coordination; product research/testing. AI assistance has contributed to planning, code, testing and reporting. Each member must verify and record their actual work; no unverified individual contribution claim. The application can be reviewed now; before submission, obtain team approval, deploy to an accessible URL, publish source repo (no keys or personal details), test both in signed-out session, replace report placeholders, and clarify leader-only versus individual form requirement in the official group. See the official event group for the confirmed submission cutoff.
+Planned workstreams: NLP/backend; frontend and coordination; product research/testing. AI assistance has contributed to planning, code, testing and reporting. Each member must verify and record their actual work; no unverified individual contribution claim. The application can be reviewed now; before submission, verify team contributions and clarify organizer submission requirements in the official group. See the official event group for the confirmed submission cutoff.

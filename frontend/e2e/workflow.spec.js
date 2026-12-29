@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 test('paste / analyze / inspect exact evidence / edit / checklist / copy',async({page})=>{
- await page.goto('/');
+ await page.goto('./');
  await expect(page.getByRole('heading',{name:'Make the brief clear.'})).toBeVisible();
  await page.getByRole('button',{name:'Conditional feature'}).click();
  await page.getByRole('button',{name:'Analyze request'}).click();
@@ -27,7 +27,7 @@ test('paste / analyze / inspect exact evidence / edit / checklist / copy',async(
 });
 test('edit input, conflict, empty state, reset and responsive viewport',async({page})=>{
  await page.setViewportSize({width:390,height:844});
- await page.goto('/');
+ await page.goto('./');
  await expect(page.getByRole('button',{name:'Analyze request'})).toBeDisabled();
  await page.getByRole('button',{name:'Conflicting requirements'}).click();
  await page.getByRole('button',{name:'Analyze request'}).click();
@@ -42,7 +42,7 @@ test('edit input, conflict, empty state, reset and responsive viewport',async({p
  await expect(page.getByRole('button',{name:'Analyze request'})).toBeDisabled();
 });
 test('pasted HTML remains text; Unicode evidence highlighting uses code points',async({page})=>{
- await page.goto('/');
+ await page.goto('./');
  await page.getByRole('textbox',{name:'Client project request'}).fill('Need a website with 🐈 icon. <img src=x onerror=alert(1)> No payments.');
  await page.getByRole('button',{name:'Analyze request'}).click();
  await expect(page.locator('.card').first()).toBeVisible();

@@ -22,6 +22,8 @@ Tests: `python -m unittest discover -v`. API docs at /api/docs.
 
 ## Public browser demo
 
+Live: https://charan-tej-reddy-aie.github.io/BriefReady/ (public, no sign-in). Verified all three end-to-end workflows in fresh browser contexts.
+
 The free GitHub Pages demo runs the identical `backend/engine.py` with Pydantic in a Web Worker via pinned Pyodide 0.28.0. The React review UI is unchanged; raw request text stays in browser memory and is not sent to an inference provider or server. The first analysis downloads the Python runtime and supporting packages from jsDelivr; later analyses reuse the worker. The normal local/deployable FastAPI service remains supported. Build the Pages bundle from `frontend` using `npm ci` and `npm run build -- --mode pages --base ./ --outDir ../docs`, then add an empty `docs/.nojekyll`.
 
 ## Architecture

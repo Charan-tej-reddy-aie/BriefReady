@@ -52,7 +52,7 @@ PATTERNS = {
     "Audience": r"\b(?:audience|users?|customers?|students?|staff|administrators?|visitors?|buyers?)\b",
     "Features": r"\b(?:form|booking[s]?|payments?|checkout|login|authentication|registration|search|filter[s]?|dashboard|analytics|notifications?|cart|upload[s]?|export|reports?|menu|chat|inventory|reviews?|feature[s]?|tracking|functionality|account[s]?|calendar|download|maps?)\b",
     "Deliverables": r"\b(?:pages?|screens?|files?|documents?|report|slides?|presentation|prototype|mockup|wireframe|logo|brochure|deliverables?|manual|source (?:code|files)|csv|pdf)\b",
-    "Scope": r"\b(?:website|web\s*app|app(?:lication)?|mobile\s+app|system|tool|platform|project|landing\s*page|portal|product|software|campaign|service)\b",
+    "Scope": r"\b(?:website|site|web\s*app|app(?:lication)?|mobile\s+app|system|tool|platform|project|landing\s*page|portal|product|software|campaign|service)\b",
 }
 RX = {k: re.compile(v,re.I) for k,v in PATTERNS.items()}
 CONDITIONAL = re.compile(r"\b(?:if|unless|depending\s+on|provided\s+that|subject\s+to|assuming|optional(?:ly)?|maybe|might|could|possibly|perhaps|ideally|nice[\s-]to[\s-]have|would\s+be\s+nice|if\s+possible|consider|tentative|proposed|not\s+sure|tbd|to\s+be\s+confirmed|either|or)\b",re.I)
@@ -99,7 +99,14 @@ def clauses(source):
                     if sub.text: out.append(sub)
                     if c: start=part.start+c.end()
         if m: prev=m.end()
-    return out
+    merged=[]
+    for cl in out:
+        if merged and re.match(r"\s*(?:only\s+if|provided\s+that|subject\s+to|depending\s+on|unless)\b",cl.text,re.I):
+            prior=merged.pop()
+            merged.append(Clause(prior.start,cl.end,source[prior.start:cl.end]))
+        else:
+            merged.append(cl)
+    return merged
 
 def primary(text):
     # explicit field at front takes precedence
@@ -134,10 +141,11 @@ def analyze(source: str) -> Review:
         cond=bool(CONDITIONAL.search(s))
         vague=bool(AMBIGUOUS.search(s))
         # Questions or embedded imperative instructions are review items, never commands.
-        tail=source[cl.end:cl.end+1]
+        tail=source[cl.end:].lstrip()[:1]
         if UNSAFE_INSTRUCTION.search(s):
             add("Constraints","unclear",cl,"Instruction-like content is treated as request data; no action executed.",question="Is this text an actual project requirement or unrelated instruction?")
         elif tail=="?" or cond:
+            if RX["Features"].search(s) and field == "Budget": field = "Features"
             add(field,"unclear",cl,"Conditional, optional or question-form wording; not a confirmed commitment.",question=f"Please confirm whether this is required, optional, or excluded: {s}")
         elif neg:
             # Negation may qualify a whole clause. Preserve it; exceptions remain unclear.
@@ -159,6 +167,19 @@ def analyze(source: str) -> Review:
                 add(field,"unclear",cl,"Budget amount, currency or approval needs clarification.")
             else:
                 add(field,"confirmed",cl,"Explicit monetary amount retained; not a calculated price.")
+        elif not vague and re.search(r"\bwith\s+.+$",s,re.I):
+            m=re.search(r"\bwith\s+(.+)$",s,re.I)
+            prefix=s[:m.start()]
+            suffix=m.group(1)
+            if DIRECTIVE.search(prefix) and RX["Scope"].search(prefix) and (RX["Features"].search(suffix) or RX["Deliverables"].search(suffix)):
+                pre=trim(source,cl.start,cl.start+m.start())
+                fact=trim(source,cl.start+m.start(),cl.end)
+                add("Scope","confirmed",pre,"Explicit project type and request.")
+                add(primary(suffix),"confirmed",fact,"Concrete feature or deliverable specified by the request.")
+            elif DIRECTIVE.search(s) and any(rx.search(s) for rx in RX.values()):
+                add(field,"confirmed",cl,"Explicit request quoted without expanding its scope.")
+            else:
+                add(field,"unclear",cl,"Insufficient explicit wording for a commitment.")
         elif vague:
             # Preserve whole phrase as unclear, but recover explicitly requested concrete clauses only if
             # a 'with' boundary separates a vague description from an unqualified list of concrete outputs.

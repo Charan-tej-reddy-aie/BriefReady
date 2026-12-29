@@ -5,3 +5,8 @@ node_modules/
 frontend/dist/
 .env
 *.log
+
+frontend/test-results/
+frontend/playwright-report/
+
+adaption_synthetic_results.json

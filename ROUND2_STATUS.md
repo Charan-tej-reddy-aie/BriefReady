@@ -1,6 +1,6 @@
 # BriefReady — Round 2 checkpoint
 
-Started after 10 AM IST on Dec 29, 2026. The local React/Vite + FastAPI/Pydantic MVP runs at http://127.0.0.1:8782 using Start_BriefReady.cmd. The local Git history begins after the official window opened. No public project or repository link yet.
+Started after 10 AM IST on Dec 29, 2026. The local React/Vite + FastAPI/Pydantic MVP runs at http://127.0.0.1:8782 using Start_BriefReady.cmd. The local Git history begins after the official window opened. Public source is https://github.com/Charan-tej-reddy-aie/BriefReady. The browser-only GitHub Pages release passed the same three end-to-end tests locally; live access is verified separately after deployment.
 
 ## Completed and validated
 - Paste arbitrary plain-text request; preserve input snapshot; produce explicitly grounded confirmed wording, unclear statements and missing decisions.

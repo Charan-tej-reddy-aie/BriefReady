@@ -20,6 +20,10 @@ Open http://127.0.0.1:8782 . Use one of the three examples or paste a request. R
 
 Tests: `python -m unittest discover -v`. API docs at /api/docs.
 
+## Public browser demo
+
+The free GitHub Pages demo runs the identical `backend/engine.py` with Pydantic in a Web Worker via pinned Pyodide 0.28.0. The React review UI is unchanged; raw request text stays in browser memory and is not sent to an inference provider or server. The first analysis downloads the Python runtime and supporting packages from jsDelivr; later analyses reuse the worker. The normal local/deployable FastAPI service remains supported. Build the Pages bundle from `frontend` using `npm ci` and `npm run build -- --mode pages --base ./ --outDir ../docs`, then add an empty `docs/.nojekyll`.
+
 ## Architecture
 
 React/Vite frontend -> FastAPI/Pydantic API -> deterministic clause segmentation and rule-based classification -> source-offset integrity check -> editable review cards, exclusions, checklist, priority questions and export. Source offsets are Python Unicode code points; the frontend uses Array.from to highlight safely. No external calls, no storage, no application-level raw request logging. The server processes a request in memory; users should avoid pasting confidential data. Production hosts may have their own logging policies.

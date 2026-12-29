@@ -1,6 +1,7 @@
 import React, {useState, useMemo, useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
+import { analyzeRequest, isBrowserEngine } from './analysis-client.js';
 
 const EXAMPLES = [
  {name:'Website scope', text:'Need a modern website with Home, About and Contact pages. Client provides copy. Launch by 20 Jan. No payment integration.'},
@@ -47,9 +48,7 @@ function App(){
  async function run(){
    if(!draft.trim()){setError('Paste a request or try an example.');return}
    setBusy(true);setError('');
-   try{const res=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:draft})});
-     if(!res.ok){let detail=await res.json().catch(()=>({}));throw Error(typeof detail.detail==='string'?detail.detail:'Could not analyze the request. Check the length or try again.')}
-     let data=await res.json();setResult(data);setItems(data.items.map(x=>({...x,originalStatus:x.status,edited:false})));setChecked({});setActive(null);setTab('all');setExportEdit(null);setShowBrief(false);
+   try{const data=await analyzeRequest(draft);setResult(data);setItems(data.items.map(x=>({...x,originalStatus:x.status,edited:false})));setChecked({});setActive(null);setTab('all');setExportEdit(null);setShowBrief(false);
    }catch(e){setError(e.message||'Connection failed. Try again.')}finally{setBusy(false)}
  }
  function reset(){setDraft('');setResult(null);setItems([]);setActive(null);setChecked({});setError('');setExportEdit(null);setShowBrief(false)}
@@ -64,7 +63,7 @@ function App(){
    return result.source
  };
  return <div className="app">
-   <header className="topbar"><a className="brand" href="/" aria-label="BriefReady home"><span className="logo">B<span>.</span></span><span>BriefReady<span className="brandTag">Evidence-first review</span></span></a><div className="pill"><span className="dot"></span> No model calls · No login</div></header>
+   <header className="topbar"><a className="brand" href={import.meta.env.BASE_URL} aria-label="BriefReady home"><span className="logo">B<span>.</span></span><span>BriefReady<span className="brandTag">Evidence-first review</span></span></a><div className="pill"><span className="dot"></span> No model calls · No login</div></header>
    <main className="main">
      <div className="intro"><div><div className="eyebrow">PROJECT SCOPE WORKSPACE</div><h1>Make the brief clear<span>.</span></h1><p>Turn a vague project request into an editable, traceable brief.<br className="desktop"/> Confirm what is written, clarify uncertainty, and never assume missing scope.</p></div><div className="stepbox"><b>01</b> Paste <span>→</span><b>02</b> Review <span>→</span><b>03</b> Copy</div></div>
      <div className="workspace">
@@ -74,10 +73,10 @@ function App(){
          <textarea id="request" className="input" value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Paste your client’s email, chat message, or project request here…" maxLength={12000}/>
          <div className="inputMeta"><span>Plain text only</span><span>{draft.length.toLocaleString()} / 12,000</span></div>
          <div className="examples"><span>Try an example</span>{EXAMPLES.map(x=><button key={x.name} onClick={()=>{setDraft(x.text);setError('')}} className="chip">{x.name}</button>)}</div>
-         <button className="primary analyze" onClick={run} disabled={busy||!draft.trim()}>{busy?'Analyzing…':'Analyze request'}<span>{busy?'':'→'}</span></button>
+         <button className="primary analyze" onClick={run} disabled={busy||!draft.trim()}>{busy?(isBrowserEngine?'Loading / analyzing…':'Analyzing…'):'Analyze request'}<span>{busy?'':'→'}</span></button>
          {error&&<p className="error" role="alert">{error}</p>}
          {changed&&<p className="notice">Input changed. Analyze again to update the evidence and draft.</p>}
-         <div className="privacy">🔒 Text is processed by the server for this session only. No client text is sent to a model provider. Avoid sensitive data.</div>
+         <div className="privacy">🔒 {isBrowserEngine ? 'Analysis runs in your browser using the same Python engine. First use downloads the runtime; no request text leaves your browser.' : 'Text is processed by the server for this session only. No client text is sent to a model provider. Avoid sensitive data.'}</div>
          {result&&<div className="evidence"><div className="eyebrow">SOURCE SNAPSHOT</div><h3>Original evidence</h3><p className="sub">Select a review card to highlight its exact source wording.</p><div className="quoteView" aria-label="Source evidence">{showEvidence()}</div>{selected?.status==='missing'&&!selected.source_quote&&<p className="notice">No quote exists for a missing decision.</p>}</div>}
        </section>
        <section className="review panel">

@@ -30,6 +30,14 @@ CASES=[
 ("Need a PDF report. Budget EUR 500. Deliver by 2027-02-14.",[("confirmed","pdf report"),("confirmed","eur 500"),("confirmed","2027-02-14")],[]),
 ("We want a fast and secure app. Could include notifications.",[("unclear","fast"),("unclear","notifications")],["fast","notifications"])
 ]
+CASES += [
+    ("We may add online payments.", [("unclear","payments")], ["payments"]),
+    ("React is under consideration.", [("unclear","react")], ["react"]),
+    ("Launch by May 15, 2027.", [("confirmed","may 15")], []),
+    ((Path(__file__).resolve().parents[1] / "tests" / "long_request.txt").read_text(encoding="utf-8"),
+        [("unclear","identity provider"),("unclear","50,000"),("unclear","35,000"),("unclear","january 25"),("unclear","january 15"),("unclear","push notifications"),("unclear","ai chatbot"),("confirmed","use react"),("confirmed","no online payments")],
+        ["identity provider","50,000","35,000","january 25","january 15","push notifications","ai chatbot"])
+]
 def evaluate():
     results=[]; spans=valid=expected=matched=0; marked=0; start=time.perf_counter()
     for i,(source,wants,forbidden) in enumerate(CASES,1):

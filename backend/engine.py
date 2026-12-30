@@ -55,7 +55,7 @@ PATTERNS = {
     "Scope": r"\b(?:website|site|web\s*app|app(?:lication)?|mobile\s+app|system|tool|platform|project|landing\s*page|portal|product|software|campaign|service)\b",
 }
 RX = {k: re.compile(v,re.I) for k,v in PATTERNS.items()}
-CONDITIONAL = re.compile(r"\b(?:if|unless|depending\s+on|provided\s+that|subject\s+to|assuming|optional(?:ly)?|maybe|might|could|possibly|perhaps|ideally|nice[\s-]to[\s-]have|would\s+be\s+nice|if\s+possible|consider|tentative|proposed|not\s+sure|tbd|to\s+be\s+confirmed|either|or)\b",re.I)
+CONDITIONAL = re.compile(r"\b(?:if|unless|depending\s+on|provided\s+that|subject\s+to|assuming|optional(?:ly)?|maybe|might|could|possibly|perhaps|ideally|nice[\s-]to[\s-]have|would\s+be\s+nice|if\s+possible|consider(?:ing|s|ed)?|under consideration|tentative(?:ly)?|proposed|may(?=\s+(?:not|be|have|need|require|use|include|add|want|implement|integrate|support|provide|allow|enable|deploy|launch)\b)|not\s+sure|tbd|to\s+be\s+confirmed|either|or)\b",re.I)
 AMBIGUOUS = re.compile(r"\b(?:modern|professional|beautiful|sleek|clean|intuitive|user[- ]friendly|fast|secure|simple|quick(?:ly)?|cheap|affordable|soon|asap|reasonable|some|several|few|flexible|scalable|robust|high[- ]quality|best|good|etc|whatever|approximately|around|roughly)\b",re.I)
 NEGATED = re.compile(r"\b(?:no|not|never|without|exclude|excluded|do\s+not|don't|must\s+not|should\s+not|cannot|can't|out\s+of\s+scope)\b",re.I)
 DIRECTIVE = re.compile(r"\b(?:need|require(?:s|d)?|must|shall|want|include|add|build|create|develop|make|provide|deliver|implement|use|support|launch|finish|design|allow|enable|integrate|set\s+up|show|generate|send|install|deploy|have|is|are|will|we\s+have)\b",re.I)

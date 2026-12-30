@@ -51,3 +51,19 @@ test('pasted HTML remains text; Unicode evidence highlighting uses code points',
  const q=await page.locator('mark').textContent();
  expect(q).toContain('🐈');
 });
+
+test('long request avoids confirming tentative integration and competing values',async({page})=>{
+ const {readFileSync}=await import('node:fs');
+ const input=readFileSync(new URL('../../tests/long_request.txt',import.meta.url),'utf8');
+ await page.goto('./');
+ await page.getByRole('textbox',{name:'Client project request'}).fill(input);
+ await page.getByRole('button',{name:'Analyze request'}).click();
+ await expect(page.locator('.card').filter({hasText:'identity provider'}).first()).toContainText('Needs clarification');
+ for(const text of ['INR 50,000','INR 35,000','January 25, 2027','January 15, 2027']){
+    await expect(page.locator('.card').filter({hasText:text}).first()).toContainText('Needs clarification');
+ }
+ await expect(page.locator('.excluded').filter({hasText:'No online payments'})).toBeVisible();
+ await expect(page.locator('.card').filter({hasText:'Use React'}).first()).toContainText('Confirmed wording');
+ await expect(page.getByRole('button',{name:'20 Confirmed wording'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'16 Needs clarification'})).toBeVisible();
+});

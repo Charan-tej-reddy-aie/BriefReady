@@ -55,6 +55,31 @@ class EngineTests(unittest.TestCase):
     def test_question(self):
         r=analyze("Add a login?")
         self.assertFalse(any(x.status=="confirmed" for x in r.items))
+    def test_tentative_wording(self):
+        for msg, phrase, status in [
+            ("We are considering integration with the college identity provider, but it may not be available before launch.", "identity provider", "unclear"),
+            ("We may add online payments.", "payments", "unclear"),
+            ("React is under consideration.", "React", "unclear"),
+            ("Launch by May 15, 2027.", "May 15", "confirmed"),
+            ("Use React for the frontend. No online payments.", "React", "confirmed"),
+        ]:
+            with self.subTest(msg=msg):
+                items=[i for i in analyze(msg).items if phrase.lower() in i.value.lower()]
+                self.assertTrue(items)
+                self.assertTrue(all(i.status==status for i in items))
+    def test_long_request(self):
+        from pathlib import Path
+        text=Path(__file__).with_name("long_request.txt").read_text(encoding="utf-8")
+        r=analyze(text)
+        for phrase in ["identity provider","INR 50,000","INR 35,000","January 25, 2027","January 15, 2027","Mobile push notifications","AI chatbot"]:
+            items=[i for i in r.items if phrase in i.value]
+            self.assertTrue(items,phrase)
+            self.assertTrue(all(i.status=="unclear" for i in items),phrase)
+        self.assertTrue(any(i.status=="confirmed" and "Use React" in i.value for i in r.items))
+        self.assertTrue(any(i.exclusion and "No online payments" in i.value for i in r.items))
+        for i in r.items:
+            if i.source_quote is not None:
+                self.assertEqual(text[i.source_start:i.source_end],i.source_quote)
     def test_missing(self):
         r=analyze("Build a website.")
         self.assertTrue(any(x.field=="Budget" and x.status=="missing" for x in r.items))

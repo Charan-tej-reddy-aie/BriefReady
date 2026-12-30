@@ -22,3 +22,8 @@ Started after 10 AM IST on Dec 29, 2026. The local React/Vite + FastAPI/Pydantic
 
 ## Team and submission
 Planned workstreams: NLP/backend; frontend and coordination; product research/testing. AI assistance has contributed to planning, code, testing and reporting. Each member must verify and record their actual work; no unverified individual contribution claim. The application can be reviewed now; before submission, verify team contributions and clarify organizer submission requirements in the official group. See the official event group for the confirmed submission cutoff.
+
+## Dec 30 pre-submission reliability fix
+- Long-request regression (343 words, 2,076 characters): tentative identity-provider integration is now unclear, not confirmed; 20 confirmed wording items, 16 needing clarification; all 36 quote spans exact. Both competing budgets and launch dates remain unclear.
+- Recognizes inflected consideration wording, tentative wording and modal 'may' before selected verbs; calendar month May remains unaffected.
+- Rechecked 13 unit/API tests, 28 synthetic cases (61/61 assertions and 88/88 exact spans), and all four local browser workflows. Earlier three live browser workflows remain the previous deployment checkpoint. Synthetic checks are not independent validation.

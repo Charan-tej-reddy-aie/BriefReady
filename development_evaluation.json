@@ -1,13 +1,13 @@
 {
   "benchmark": "authored synthetic development cases; not independent or customer validation",
-  "cases": 24,
-  "passed_cases": 24,
-  "expected_assertions": 49,
-  "matched_assertions": 49,
+  "cases": 28,
+  "passed_cases": 28,
+  "expected_assertions": 61,
+  "matched_assertions": 61,
   "explicitly_risky_confirmations": 0,
-  "valid_quotes": 49,
-  "quotes": 49,
-  "elapsed_ms": 7.9,
+  "valid_quotes": 88,
+  "quotes": 88,
+  "elapsed_ms": 9.81,
   "details": [
     {
       "case": 1,
@@ -137,7 +137,7 @@
     },
     {
       "case": 19,
-      "source": "Need a site with a \ud83d\udc08 icon. No checkout.",
+      "source": "Need a site with a 🐈 icon. No checkout.",
       "passed": true,
       "misses": [],
       "risky_confirmations": []
@@ -173,6 +173,34 @@
     {
       "case": 24,
       "source": "We want a fast and secure app. Could include notifications.",
+      "passed": true,
+      "misses": [],
+      "risky_confirmations": []
+    },
+    {
+      "case": 25,
+      "source": "We may add online payments.",
+      "passed": true,
+      "misses": [],
+      "risky_confirmations": []
+    },
+    {
+      "case": 26,
+      "source": "React is under consideration.",
+      "passed": true,
+      "misses": [],
+      "risky_confirmations": []
+    },
+    {
+      "case": 27,
+      "source": "Launch by May 15, 2027.",
+      "passed": true,
+      "misses": [],
+      "risky_confirmations": []
+    },
+    {
+      "case": 28,
+      "source": "Hi team, we are planning a new student services portal for our college. We need a website for students and staff to manage campus service requests. The current process involves sending emails to different departments and waiting for someone to reply, which makes it difficult to know the status of a request.\n\nThe portal must include student login and staff login. Students must be able to submit a service request, view its status, and upload supporting documents. Staff must have a dashboard to assign requests to departments and update their status. Include an email notification when a request is resolved. Mobile push notifications are optional if the college approves the extra work. No online payments. No live chat.\n\nWe need a responsive design. It should look modern and professional, similar to the applications students already use, but we have not agreed on the exact colors or layout yet. The client will provide the college logo. The client supplies the department contact details. We need a student guide in PDF format. Deliver the source code and a deployment manual.\n\nUse React for the frontend. Use FastAPI for the backend. Use MySQL for the database. We are considering integration with the college identity provider, but it may not be available before launch. Hosting should be on a cloud platform, although the hosting account and provider have not been decided. We need to be able to export a monthly CSV report.\n\nOur budget is INR 50,000. Finance mentioned a budget of INR 35,000 in yesterday's discussion. Launch by January 25, 2027. The department head also requested launch by January 15, 2027. The development team will maintain the portal for three months after launch, but we haven't agreed on the ongoing maintenance arrangement.\n\nWe want the login to be secure and fast. We need acceptance testing with ten students and three staff members. The client approves the final release. No student records should be made public. We might add an AI chatbot in a later phase. Please keep the first version focused on the core request-management workflow.",
       "passed": true,
       "misses": [],
       "risky_confirmations": []
